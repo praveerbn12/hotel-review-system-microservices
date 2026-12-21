@@ -36,5 +36,10 @@ public class HotelController {
         return  ResponseEntity.status(HttpStatus.OK).body(hotel);
     }
 
+    @GetMapping("/topRated")
+    public ResponseEntity<List<HotelResponse>> getTopRated() {
+        return ResponseEntity.ok(hotelService.getTopRatedHotels());
+    }
+
 
 }

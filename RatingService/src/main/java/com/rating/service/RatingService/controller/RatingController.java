@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -17,6 +18,7 @@ import java.util.List;
 public class RatingController {
     @Autowired
     public RatingService ratingService;
+
     @PostMapping("/addRating")
     public ResponseEntity<RatingResponse> saveRating(@Valid @RequestBody RatingRequest ratingRequest) {
         return ResponseEntity.status(HttpStatus.CREATED).body(ratingService.saveRating(ratingRequest));
@@ -24,6 +26,7 @@ public class RatingController {
 
     @GetMapping("/allRating")
     public ResponseEntity<List<RatingResponse>> getAllRating() {
+
         return ResponseEntity.status(HttpStatus.OK).body(ratingService.getAllRating());
     }
 
